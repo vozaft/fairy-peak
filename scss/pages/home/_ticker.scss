@@ -1,0 +1,57 @@
+@use "../../abstracts" as *;
+
+// ===== Statistiques en bandeau (lower third) =====
+.ticker {
+  margin-top: var(--section-y);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(17,19,23,.7);
+
+  .wrap {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+
+    @include below($bp-md) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+
+.tk {
+  padding: var(--s-5);
+  border-left: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+
+  &:last-child {
+    border-right: 1px solid var(--line);
+  }
+
+  .v {
+    font: 700 40px var(--disp);
+    color: var(--or);
+  }
+
+  .k {
+    @include mono-label(11px, .05em);
+    line-height: 1.4;
+  }
+
+  @include below($bp-md) {
+    &:nth-child(-n+2) {
+      border-bottom: 1px solid var(--line);
+    }
+  }
+
+  @include below($bp-sm) {
+    flex-direction: column;
+    gap: 4px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+
+    .v {
+      font-size: 32px;
+    }
+  }
+}

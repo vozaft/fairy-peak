@@ -1,0 +1,72 @@
+@use "../abstracts" as *;
+
+// ===== Pied de page =====
+footer {
+  border-top: 1px solid var(--line);
+  padding: var(--s-7) 0 var(--s-6);
+}
+
+.fgrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: var(--s-6);
+
+  h5 {
+    @include mono-label(11px, .08em);
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+
+  a {
+    display: block;
+    padding: 4px 0;
+    font: 600 15px var(--disp);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+
+    &:hover {
+      color: var(--or);
+    }
+
+    &.logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0;
+    }
+
+    &.soc {
+      display: grid;
+      place-items: center;
+      padding: 0;
+
+      &:hover {
+        color: #120c02;
+      }
+    }
+  }
+
+  @include below($bp-md) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.legal {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: var(--s-7);
+}
+
+// Crédit du site
+.credit a {
+  color: var(--text);
+  border-bottom: 1px solid var(--or);
+  padding-bottom: 1px;
+  transition: color .2s;
+
+  &:hover {
+    color: var(--or);
+  }
+}

@@ -1,0 +1,134 @@
+@use "../../abstracts" as *;
+
+// ===== Formules de coaching =====
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+
+  @include below($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.modes,
+.plans {
+  margin-top: var(--head-gap);
+  gap: var(--card-gap);
+}
+
+.mode {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: var(--pad);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  min-height: 440px;
+  transition: background .25s,border-color .25s;
+  position: relative;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+
+  &:hover {
+    border-color: var(--line2);
+  }
+
+  // Crochets visibles seulement sur la formule sélectionnée
+  &.brk::before,
+  &.brk::after {
+    opacity: 0;
+  }
+
+  &.sel {
+    background: var(--panel2);
+    border-color: rgba(243,163,51,.45);
+
+    &::before,
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  .mh {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: auto;
+  }
+
+  .ico {
+    width: 58px;
+    height: 58px;
+    margin: 32px 0 16px;
+  }
+
+  h3 {
+    font-size: 34px;
+  }
+
+  .sub2 {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin: 8px 0 24px;
+  }
+
+  ul {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    color: #c4c0b8;
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+
+  li::before {
+    content: "▸ ";
+    color: var(--or);
+  }
+
+  .price {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+
+    b {
+      font: 700 52px/1 var(--disp);
+
+      small {
+        font-size: 22px;
+        color: var(--or);
+      }
+    }
+  }
+
+  @include below($bp-md) {
+    min-height: 0;
+  }
+}
+
+// Badge « populaire »
+.pop {
+  font-family: var(--mono);
+  font-size: 10px;
+  background: var(--or);
+  color: #120c02;
+  padding: 4px 8px;
+  text-transform: uppercase;
+}
+
+.modes-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: var(--card-gap);
+  padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--line);
+  background: rgba(17,19,23,.6);
+}

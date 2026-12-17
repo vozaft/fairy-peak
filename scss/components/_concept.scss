@@ -1,0 +1,46 @@
+@use "../abstracts" as *;
+
+// ===== Bandeau « site concept » (page d'accueil publiée sur GitHub) =====
+// Fixé en bas d'écran : la barre du haut est déjà fixe.
+.concept {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 55;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--concept-h);
+  padding: 6px 16px;
+  background: rgba(10,11,13,.92);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(243,163,51,.35);
+  color: var(--dim);
+  font: 400 12px/1.4 var(--mono);
+  text-align: center;
+
+  b {
+    color: var(--or2);
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--or);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+body.has-concept {
+  --concept-h: 34px;
+  padding-bottom: var(--concept-h);
+
+  @include below($bp-sm) {
+    --concept-h: 52px;
+  }
+}
+
+// Le menu mobile ouvert passe au-dessus du bandeau
+body.nav-open .concept {
+  display: none;
+}

@@ -1,0 +1,225 @@
+@use "../abstracts" as *;
+
+// ===== Pages légales (mentions, CGV, confidentialité) =====
+.page-hero {
+  padding: calc(var(--nav-h) + var(--s-8)) 0 var(--s-8);
+  border-bottom: 1px solid var(--line);
+
+  h1 {
+    font-size: clamp(40px,5.4vw,80px);
+    margin: var(--s-2) 0 var(--s-5);
+  }
+
+  .meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+}
+
+// Fil d'Ariane
+.crumb {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: var(--s-5);
+
+  a:hover {
+    color: var(--or);
+  }
+}
+
+.doc {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--block-gap);
+  padding-top: var(--s-8);
+  padding-bottom: var(--section-y);
+
+  > * {
+    min-width: 0;
+  }
+
+  @include below($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Sommaire
+.toc {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: var(--s-5);
+
+  h5 {
+    @include mono-label(11px, .08em);
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 8px;
+    padding: 8px 0;
+    font: 600 14px var(--disp);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--dim);
+    border-top: 1px solid var(--line);
+    transition: color .2s;
+
+    span {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--or);
+      font-weight: 400;
+      padding-top: 2px;
+    }
+
+    &:hover,
+    &.on {
+      color: var(--text);
+    }
+  }
+
+  @include below($bp-md) {
+    position: relative;
+    top: 0;
+  }
+}
+
+// Corps du texte
+.article {
+  max-width: 760px;
+
+  section {
+    padding: 0 0 var(--s-7);
+    margin-bottom: var(--s-7);
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 96px;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  h2 {
+    font-size: clamp(26px,2.6vw,36px);
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    margin-bottom: var(--s-5);
+
+    span {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--or);
+      font-weight: 400;
+    }
+  }
+
+  p,
+  li {
+    color: #c4c0b8;
+  }
+
+  p + p {
+    margin-top: 16px;
+  }
+
+  ul {
+    margin: 16px 0 0 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  li {
+    padding-left: 24px;
+    position: relative;
+
+    &::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--or);
+    }
+  }
+
+  a {
+    color: var(--or);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+
+    &[href^="mailto:"] {
+      white-space: nowrap;
+    }
+  }
+}
+
+// Liste clé / valeur
+.kv {
+  border: 1px solid var(--line);
+  background: var(--panel);
+
+  div {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 16px;
+    padding: var(--s-4) var(--s-5);
+    border-bottom: 1px solid var(--line);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    @include below($bp-sm) {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+
+  dt {
+    @include mono-label(11px, .06em);
+    padding-top: 4px;
+  }
+
+  dd {
+    font: 600 16px var(--body);
+    color: var(--text);
+  }
+}
+
+// Information à compléter
+.todo {
+  background: rgba(243,163,51,.14);
+  color: var(--or2);
+  border: 1px dashed rgba(243,163,51,.6);
+  padding: 1px 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+
+  @include below($bp-sm) {
+    white-space: normal;
+  }
+}
+
+.callout {
+  border-left: 2px solid var(--or);
+  background: var(--panel);
+  padding: var(--s-4) var(--s-5);
+  margin-top: var(--s-5);
+  color: #c4c0b8;
+  font-size: 15px;
+
+  b {
+    color: var(--text);
+  }
+}

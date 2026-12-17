@@ -1,0 +1,42 @@
+@use "variables" as *;
+
+// @include below($bp-md) { … }  →  @media (max-width: 1060px)
+@mixin below($bp) {
+  @media (max-width: $bp) {
+    @content;
+  }
+}
+
+// À partir du point de rupture suivant (ex. 1061px pour $bp-md)
+@mixin above($bp) {
+  @media (min-width: $bp + 1px) {
+    @content;
+  }
+}
+
+// Tablette, mobile ou tout écran sans survol (tactile)
+@mixin touch-or-below($bp) {
+  @media (max-width: $bp), (hover: none) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// Panneau biseauté (coins haut-gauche et bas-droit)
+@mixin chamfer($cut) {
+  clip-path: polygon(#{$cut} 0, 100% 0, 100% calc(100% - #{$cut}), calc(100% - #{$cut}) 100%, 0 100%, 0 #{$cut});
+}
+
+// Libellé technique en police mono
+@mixin mono-label($size: 11px, $spacing: null) {
+  font-family: var(--mono);
+  font-size: $size;
+  text-transform: uppercase;
+  color: var(--dim);
+  letter-spacing: $spacing;
+}

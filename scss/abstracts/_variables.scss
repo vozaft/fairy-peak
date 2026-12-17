@@ -1,0 +1,8 @@
+// ===== Variables Sass (compilation uniquement) =====
+// Les custom properties CSS (--or, --line…) restent dans base/_tokens.scss :
+// elles sont lues à l'exécution et ne doivent pas être remplacées par des variables Sass.
+
+// Points de rupture
+$bp-sm: 600px;   // mobile
+$bp-md: 1060px;  // tablette
+$bp-lg: 1320px;  // petit bureau (barre du haut)

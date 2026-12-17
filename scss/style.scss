@@ -1,0 +1,24 @@
+// =====================================================================
+// Fairy Peak! — feuille de style principale
+// Compilée vers www/css/style.css : sass scss/style.scss css/style.css
+// Ne pas modifier www/css/style.css à la main.
+// =====================================================================
+// L'ordre des @use reproduit l'ordre de la cascade : ne pas le changer
+// sans vérifier les surcharges entre partiels.
+
+@use "base/tokens";
+@use "base/base";
+
+@use "components/panels";
+@use "components/buttons";
+@use "components/socials";
+@use "components/concept";
+
+@use "layout/header";
+@use "pages/home";
+@use "layout/footer";
+
+@use "pages/legal";
+@use "pages/error";
+
+@use "base/print";

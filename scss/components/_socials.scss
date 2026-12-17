@@ -1,0 +1,68 @@
+@use "../abstracts" as *;
+
+// ===== Avatar =====
+.avatar {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  padding: 2px;
+  background: conic-gradient(var(--or),#5d626b 70%,var(--or));
+  display: grid;
+  place-items: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--bg);
+    position: relative;
+    z-index: 1;
+  }
+
+  // Initiales de secours
+  b {
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: var(--panel2);
+    display: grid;
+    place-items: center;
+    font: 700 13px var(--disp);
+    color: var(--or);
+  }
+
+  &.nofile b {
+    z-index: 2;
+  }
+}
+
+// ===== Réseaux sociaux =====
+.socials {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.soc {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  border: 1px solid var(--line2);
+  background: var(--panel);
+  @include chamfer(8px);
+  transition: color .2s,background .2s,border-color .2s;
+
+  &:hover {
+    color: #120c02;
+    background: var(--or);
+    border-color: var(--or);
+  }
+
+  svg {
+    display: block;
+  }
+}

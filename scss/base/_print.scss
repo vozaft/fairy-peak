@@ -1,0 +1,20 @@
+// ===== Impression (pages légales) =====
+@media print {
+  .top,
+  .toc,
+  footer,
+  body::before {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .article p,
+  .article li,
+  .kv dd {
+    color: #000;
+  }
+}

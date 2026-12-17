@@ -1,0 +1,70 @@
+@use "../../abstracts" as *;
+
+// ===== FAQ =====
+.faq {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: var(--block-gap);
+
+  @include below($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+
+  &:first-of-type {
+    border-top: 1px solid var(--line);
+  }
+
+  p {
+    padding: 0 0 24px 64px;
+    color: #c4c0b8;
+    max-width: 640px;
+  }
+}
+
+summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 64px 1fr 24px;
+  gap: 12px;
+  align-items: center;
+  padding: 24px 0;
+  font: 600 19px var(--disp);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  .q {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--or);
+    font-weight: 400;
+  }
+
+  .x {
+    font-family: var(--mono);
+    color: var(--dim);
+    transition: transform .25s;
+  }
+
+  @include below($bp-sm) {
+    grid-template-columns: 44px 1fr 20px;
+    font-size: 16px;
+  }
+}
+
+details[open] summary .x {
+  transform: rotate(45deg);
+  color: var(--or);
+}
+
+#faq {
+  padding-top: var(--section-y);
+}

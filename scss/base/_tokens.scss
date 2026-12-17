@@ -1,0 +1,51 @@
+@use "../abstracts" as *;
+
+// ===== Design tokens (custom properties lues à l'exécution) =====
+:root {
+  --bg: #0a0b0d;
+  --panel: #111317;
+  --panel2: #171a1f;
+  --line: rgba(255,255,255,.09);
+  --line2: rgba(255,255,255,.18);
+  --text: #ebe7df;
+  --dim: #8b8f98;
+  --or: #f3a333;
+  --or2: #ffc56b;
+  --blue: #4f8cff;
+  --disp: "Chakra Petch",system-ui,sans-serif;
+  --body: Barlow,system-ui,sans-serif;
+  --mono: "JetBrains Mono",ui-monospace,Menlo,monospace;
+  --cut: 14px;
+
+  // Échelle d'espacement (grille de 8 px)
+  // 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128
+  // Toutes les marges et paddings du site utilisent ces valeurs.
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --section-y: clamp(64px,7vw,96px); // haut/bas de chaque section
+  --head-gap: var(--s-7);            // entre un titre de section et son contenu
+  --block-gap: var(--s-8);           // entre deux colonnes
+  --card-gap: var(--s-4);            // entre deux cartes
+  --pad: var(--s-6);                 // intérieur des panneaux
+  --pad-lg: var(--s-7);              // intérieur des grands blocs
+  --nav-h: 64px;
+
+  // Conteneur unique : 1160px de contenu max, gouttières fluides
+  --content: 1160px;
+  --gutter: clamp(20px,5vw,72px);
+
+  @include below($bp-sm) {
+    --head-gap: var(--s-6);
+    --block-gap: var(--s-7);
+    --pad: var(--s-5);
+    --pad-lg: var(--s-6);
+  }
+}
